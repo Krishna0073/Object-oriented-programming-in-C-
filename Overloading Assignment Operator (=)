@@ -1,0 +1,29 @@
+#include<iostream>
+using namespace std;
+
+class Number {
+    int x;
+
+public:
+    Number(int a) {
+        x = a;
+    }
+
+    void operator=(Number obj) {
+        x = obj.x;
+    }
+
+    void show() {
+        cout << x << endl;
+    }
+};
+
+int main() {
+    Number n1(10);
+    Number n2(20);
+
+    n1 = n2;
+
+    n1.show();
+    n2.show();
+}
