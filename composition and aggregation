@@ -1,0 +1,55 @@
+#include<iostream>
+using namespace std;
+
+class Engine {
+public:
+    Engine() {
+        cout << "Engine created" << endl;
+    }
+
+    ~Engine() {
+        cout << "Engine destroyed" << endl;
+    }
+
+    void start() {
+        cout << "Engine started" << endl;
+    }
+};
+
+class Teacher {
+public:
+    void teach() {
+        cout << "Teacher is teaching" << endl;
+    }
+};
+
+class Car {
+    Engine e;          // Composition
+    Teacher* t;        // Aggregation
+
+public:
+    Car(Teacher* obj) {
+        t = obj;
+        cout << "Car created" << endl;
+    }
+
+    void display() {
+        e.start();
+        t->teach();
+    }
+
+    ~Car() {
+        cout << "Car destroyed" << endl;
+    }
+};
+
+int main() {
+    Teacher t1;        // Independent object
+
+    {
+        Car c1(&t1);
+        c1.display();
+    }
+
+    cout << "Teacher still exists" << endl;
+}
