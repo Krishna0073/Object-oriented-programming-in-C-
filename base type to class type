@@ -1,0 +1,23 @@
+#include<iostream>
+using namespace std;
+
+class Number {
+    int x;
+
+public:
+    Number(int a) {
+        x = a;
+    }
+
+    void show() {
+        cout << "Value: " << x;
+    }
+};
+
+int main() {
+    int a = 10;
+
+    Number n = a;  // Basic type to class
+
+    n.show();
+}
