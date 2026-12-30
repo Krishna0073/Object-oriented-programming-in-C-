@@ -1,0 +1,26 @@
+#include<iostream>
+using namespace std;
+
+class Student {
+    int* marks;
+
+public:
+    Student(int m) {
+        marks = new int;
+        *marks = m;
+    }
+
+    void show() {
+        cout << "Marks: " << *marks << endl;
+    }
+
+    ~Student() {
+        delete marks;
+    }
+};
+
+int main() {
+    Student s(90);
+
+    s.show();
+}
