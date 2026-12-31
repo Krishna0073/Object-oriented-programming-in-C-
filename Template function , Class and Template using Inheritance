@@ -1,0 +1,37 @@
+Example program
+#include <iostream>
+#include <string>
+using namespace std;
+// 1. Function template
+template <class T>
+T bigger(T a, T b) {
+return (a > b) ? a : b;
+}
+// 2. Class template
+template <class T>
+class Box {
+protected:
+T value;
+public:
+Box(T v) { value = v; }
+void show() { cout << "Value: " << value << endl; }
+};
+// 3. Class template with inheritance
+template <class T>
+class SmartBox : public Box<T> {
+public:
+SmartBox(T v) : Box<T>(v) {}
+void twice() {
+cout << "Twice: " << this->value + this->value << endl;
+}
+};
+int main() {
+cout << bigger(3, 7) << endl; // T = int
+cout << bigger(2.5, 1.5) << endl; // T = double
+Box<string> b("Hello");
+b.show();
+SmartBox<int> s(21);
+s.show(); // inherited
+s.twice();
+return 0;
+}
