@@ -1,0 +1,29 @@
+#include <iostream>
+using namespace std;
+
+class Money {
+    int rupees, paise;
+public:
+    // basic -> class: split
+    Money(int total) {
+        rupees = total / 100;
+        paise = total % 100;
+    }
+
+    // class -> basic: join
+    operator int() {
+        return rupees * 100 + paise;
+    }
+
+    void show() {
+        cout << rupees << " rupees " << paise << " paise" << endl;
+    }
+};
+
+int main() {
+    Money m = 250;     // constructor runs
+    m.show();          // 2 rupees 50 paise
+
+    int p = m;         // operator int() runs
+    cout << p << endl; // 250
+}
