@@ -1,0 +1,57 @@
+#include <iostream>
+using namespace std;
+
+class Timer {
+    int min, sec;
+public:
+    Timer(int m, int s) {
+        min = m;
+        sec = s;
+    }
+
+    Timer operator+(Timer other) {
+        // 1. calculate: mine + other's
+        int m = min + other.min;
+        int s = sec + other.sec;
+
+        // 2. adjust: carry seconds into minutes
+        if (s >= 60) {
+            m = m + 1;
+            s = s - 60;
+        }
+
+        // 3. return a new object
+        return Timer(m, s);
+    }
+
+    bool operator>(Timer other) {
+        int mine = min * 60 + sec;
+        int theirs = other.min * 60 + other.sec;
+        return mine > theirs;
+    }
+
+    void show() {
+        cout << min << ":";
+        if (sec < 10)
+            cout << "0";
+        cout << sec << endl;
+    }
+};
+
+int main() {
+    int m1, s1, m2, s2;
+    cin >> m1 >> s1 >> m2 >> s2;
+
+    Timer a(m1, s1), b(m2, s2);
+    Timer c = a + b;
+
+    cout << "Total: ";
+    c.show();
+
+    if (a > b)
+        cout << "Longer: First" << endl;
+    else if (b > a)
+        cout << "Longer: Second" << endl;
+    else
+        cout << "Longer: Equal" << endl;
+}
