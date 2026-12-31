@@ -1,0 +1,44 @@
+#include <iostream>
+using namespace std;
+
+class Room {
+    int number, days, rate;
+public:
+    // Default constructor
+    Room() : number(0), days(1), rate(1000) {}
+
+    // Parameterized constructor with a default argument
+    Room(int no, int d, int r = 1000) : number(no), days(d), rate(r) {}
+
+    // Copy constructor: extended booking adds 1 day
+    Room(const Room &other)
+        : number(other.number), days(other.days + 1), rate(other.rate) {}
+
+    void bill() const {
+        cout << "Room " << number << ": " << days * rate << endl;
+    }
+
+    ~Room() {
+        cout << "Released " << number << endl;
+    }
+};
+
+int main() {
+    Room def;                          // default constructor
+
+    int no, days, rate;
+    cin >> no >> days;
+    Room r1(no, days);                 // rate defaults to 1000
+
+    cin >> no >> days >> rate;
+    Room r2(no, days, rate);           // parameterized
+
+    Room extended = r2;                // copy constructor
+
+    def.bill();
+    r1.bill();
+    r2.bill();
+    extended.bill();
+
+    return 0;                          // destructors run here
+}
