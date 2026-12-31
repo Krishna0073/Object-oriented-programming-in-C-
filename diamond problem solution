@@ -1,26 +1,72 @@
-#include<iostream>
+#include <iostream>
+#include <string>
 using namespace std;
 
-class A {
+class Student {
+protected:
+    int roll;
 public:
-    int x;
-
-    A() {
-        x = 10;
+    Student(int r = 0) {
+        roll = r;
     }
 };
 
-class B : virtual public A {
+class Academic : virtual public Student {
+public:
+    void show() {
+        cout << "Roll: " << roll << endl;
+    }
 };
 
-class C : virtual public A {
+class Sports : virtual public Student {
+protected:
+    int score;
+public:
+    void show() {
+        cout << "Score: " << score << endl;
+    }
 };
 
-class D : public B, public C {
+class Marks {
+public:
+    int m1, m2;
+    Marks(int a, int b) {
+        m1 = a;
+        m2 = b;
+    }
+};
+
+class Coach {
+public:
+    string name;
+    Coach(string n) {
+        name = n;
+    }
+};
+
+class Result : public Academic, public Sports {
+    Marks marks;       // composition: part of Result
+    Coach *coach;      // aggregation: exists outside Result
+public:
+    Result(int r, int a, int b, int s, Coach *c)
+        : Student(r), marks(a, b) {
+        score = s;
+        coach = c;
+    }
+
+    void display() {
+        Academic::show();     // removes ambiguity
+        cout << "Total: " << marks.m1 + marks.m2 + score << endl;
+        cout << "Coach: " << coach->name << endl;
+    }
 };
 
 int main() {
-    D obj;
+    int r, a, b, s;
+    string n;
+    cin >> r >> a >> b >> s >> n;
 
-    cout << obj.x;
+    Coach c(n);                       // created first, on its own
+    Result res(r, a, b, s, &c);       // & gives the coach's address
+    res.display();
 }
