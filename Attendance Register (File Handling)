@@ -1,0 +1,55 @@
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+int main() {
+    int n, roll, percent;
+    cin >> n;
+
+    // ios::out creates the file, or erases old contents
+    ofstream out("attendance.txt", ios::out);
+    if (!out) {
+        cout << "Cannot open file" << endl;
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        cin >> roll >> percent;
+        out << roll << " " << percent << endl;
+    }
+    out.close();
+
+    // ios::app adds at the end without erasing
+    ofstream app("attendance.txt", ios::app);
+    if (!app) {
+        cout << "Cannot open file" << endl;
+        return 1;
+    }
+    cin >> roll >> percent;          // late record
+    app << roll << " " << percent << endl;
+    app.close();
+
+    // ios::in opens the file for reading
+    ifstream in("attendance.txt", ios::in);
+    if (!in) {
+        cout << "Cannot open file" << endl;
+        return 1;
+    }
+
+    int count = 0, shortCount = 0;
+    int shortage[100];               // assumes at most 100 records
+
+    while (in >> roll >> percent) {
+        count++;
+        if (percent < 75)
+            shortage[shortCount++] = roll;
+    }
+    in.close();
+
+    cout << "Records: " << count << endl;
+    cout << "Shortage:";
+    for (int i = 0; i < shortCount; i++)
+        cout << " " << shortage[i];
+    cout << endl;
+
+    return 0;
+}
