@@ -1,0 +1,22 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+using namespace std;
+
+int main() {
+    string first, last, year;
+    cin >> first >> last >> year;
+
+    string email = first.substr(0, 1);       // first letter
+    email.append(last);                      // add last name
+
+    for (int i = 0; i < email.length(); i++)
+        email[i] = tolower(email[i]);
+
+    email.append(year.substr(year.length() - 2));   // last two digits
+    email.append("@college.edu");
+
+    cout << email << endl;
+    cout << "Length: " << email.length() << endl;
+    return 0;
+}
