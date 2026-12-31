@@ -1,0 +1,83 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Person {
+protected:                      // child classes can use these
+    string name;
+public:
+    Person(string n) {
+        name = n;
+        cout << "Person created" << endl;
+    }
+    ~Person() {
+        cout << "Person destroyed" << endl;
+    }
+};
+
+class Employee : protected Person {      // protected inheritance
+protected:
+    int basic;
+public:
+    Employee(string n, int b) : Person(n) {
+        basic = b;
+        cout << "Employee created" << endl;
+    }
+    ~Employee() {
+        cout << "Employee destroyed" << endl;
+    }
+    int salary() {
+        return basic;
+    }
+};
+
+class Teacher : public Employee {
+    int lectures;
+public:
+    Teacher(string n, int b, int l) : Employee(n, b) {
+        lectures = l;
+        cout << "Teacher created" << endl;
+    }
+    ~Teacher() {
+        cout << "Teacher destroyed" << endl;
+    }
+    int salary() {              // overrides Employee's salary()
+        return basic + lectures * 500;
+    }
+    void show() {
+        cout << name << ": " << salary() << endl;
+    }
+};
+
+class Clerk : public Employee {
+    int hours;
+public:
+    Clerk(string n, int b, int h) : Employee(n, b) {
+        hours = h;
+        cout << "Clerk created" << endl;
+    }
+    ~Clerk() {
+        cout << "Clerk destroyed" << endl;
+    }
+    int salary() {
+        return basic + hours * 200;
+    }
+    void show() {
+        cout << name << ": " << salary() << endl;
+    }
+};
+
+int main() {
+    char type;
+    string name;
+    int basic, extra;
+    cin >> type >> name >> basic >> extra;
+
+    if (type == 'T') {
+        Teacher t(name, basic, extra);
+        t.show();
+    } else {
+        Clerk c(name, basic, extra);
+        c.show();
+    }
+}
